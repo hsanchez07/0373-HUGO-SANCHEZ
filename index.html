@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <span class="logo">✈ TravelDash</span>
+      <p class="tagline">El teu dashboard de viatge</p>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Selector de ciudad -->
+    <section class="selector-section">
+      <label for="citySelect" class="selector-label">🌍 Selecciona una destinació</label>
+      <select id="citySelect" class="city-select">
+        <option value="">-- Tria una ciutat --</option>
+        <option value="barcelona">Barcelona</option>
+        <option value="london">London</option>
+        <option value="paris">Paris</option>
+        <option value="new_york">New York</option>
+        <option value="tokyo">Tokyo</option>
+      </select>
+    </section>
+
+    <!-- Loader -->
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <p>Carregant dades...</p>
+    </div>
+
+    <!-- Error -->
+    <div id="errorMsg" class="error-msg hidden"></div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+
+      <!-- Card resum -->
+      <section class="card card-resum" id="cardResum">
+        <div class="card-icon">📍</div>
+        <div class="card-info">
+          <h2 id="resumCity">—</h2>
+          <p id="resumCountry" class="muted">—</p>
+        </div>
+        <div class="card-stats">
+          <div class="stat">
+            <span class="stat-label">Temperatura</span>
+            <span class="stat-value" id="resumTemp">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Moneda</span>
+            <span class="stat-value" id="resumCurrency">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Widgets fila -->
+      <div class="widgets-row">
+
+        <!-- Widget temps -->
+        <section class="card card-weather">
+          <h3 class="widget-title">🌤 Temps actual</h3>
+          <div class="weather-main">
+            <span class="weather-temp" id="weatherTemp">—</span>
+            <span class="weather-unit">°C</span>
+          </div>
+          <div class="weather-detail">
+            <span id="weatherRainIcon" class="rain-icon">—</span>
+            <span id="weatherRainText" class="rain-text">—</span>
+          </div>
+          <div class="rain-bar-wrap">
+            <div class="rain-bar-bg">
+              <div class="rain-bar-fill" id="rainBarFill"></div>
+            </div>
+            <span class="rain-percent" id="rainPercent">—</span>
+          </div>
+        </section>
+
+        <!-- Widget moneda -->
+        <section class="card card-currency">
+          <h3 class="widget-title">💱 Conversió de moneda</h3>
+          <div class="currency-input-row">
+            <input type="number" id="eurAmount" class="eur-input" value="100" min="0" placeholder="EUR" />
+            <span class="currency-arrow">→</span>
+            <span class="currency-target" id="currencyTarget">—</span>
+          </div>
+          <button id="convertBtn" class="convert-btn">Convertir</button>
+          <div class="currency-result" id="currencyResult">
+            <span id="resultText">—</span>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Missatge de viatge -->
+      <section class="card card-message">
+        <span class="message-icon">💬</span>
+        <p id="travelMessage" class="travel-message">—</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Dades: <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> · <a href="https://www.frankfurter.app" target="_blank">Frankfurter</a></p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
